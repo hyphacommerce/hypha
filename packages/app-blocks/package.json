@@ -45,9 +45,9 @@
   },
   "devDependencies": {
     "@astryxdesign/core": "0.7.8",
-    "@stylexjs/stylex": "0.19.1",
-    "@types/node": "26.6.6",
-    "@types/react": "19.3.0",
+    "@stylexjs/stylex": "0.19.2",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "ajv": "8.20.0",
     "jiti": "2.7.0",
