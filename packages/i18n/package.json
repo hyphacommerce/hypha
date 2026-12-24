@@ -52,7 +52,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@formatjs/icu-messageformat-parser": "3.5.23",
+    "@formatjs/icu-messageformat-parser": "3.5.18",
     "intl-messageformat": "11.2.15"
   },
   "devDependencies": {
