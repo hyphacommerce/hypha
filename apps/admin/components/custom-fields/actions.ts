@@ -6,7 +6,13 @@
 import { revalidatePath } from "next/cache";
 
 import { flatten } from "@/lib/categories";
-import { type FieldsResponse, type OwnerType, jsonObject, problemsOf } from "@/lib/custom-fields";
+import {
+  type FieldsResponse,
+  type OwnerType,
+  isOwnerType,
+  jsonObject,
+  problemsOf,
+} from "@/lib/custom-fields";
 import { customerName } from "@/lib/format";
 import { describe, sessionClient } from "@/lib/hypha";
 import { getT } from "@/lib/i18n";
@@ -23,14 +29,28 @@ export type FieldsPatch = {
   if_versions: Record<string, number>;
 };
 
-/** The pages showing an owner, refreshed after its fields change. */
-const PAGES: Record<OwnerType, (id: string) => string | null> = {
-  product: (id) => `/products/${id}`,
-  variant: () => null,
-  category: (id) => `/products/categories/${id}`,
-  customer: (id) => `/customers/${id}`,
-  order: (id) => `/orders/${id}`,
-};
+/** The page showing an owner, refreshed after its fields change. */
+function pageOf(owner: OwnerType, id: string): string | null {
+  switch (owner) {
+    case "product":
+      return `/products/${id}`;
+    case "variant":
+      return null;
+    case "category":
+      return `/products/categories/${id}`;
+    case "customer":
+      return `/customers/${id}`;
+    case "order":
+      return `/orders/${id}`;
+  }
+}
+
+/** The answer to an owner type there isn't: a server action's arguments come from the
+ * browser, whatever their types say. */
+async function unknownOwner(): Promise<FieldsResult> {
+  const t = await getT();
+  return { error: t("custom_fields.lookup_missing") };
+}
 
 async function read(
   client: Awaited<ReturnType<typeof sessionClient>>,
@@ -54,6 +74,7 @@ async function read(
 
 /** An owner's values as the session sees them, with their versions. */
 export async function loadCustomFields(owner: OwnerType, id: string): Promise<FieldsResult> {
+  if (!isOwnerType(owner)) return unknownOwner();
   const client = await sessionClient();
   const { data, error } = await read(client, owner, id);
   return error ? { error: await describe(error) } : { fields: data };
@@ -65,6 +86,7 @@ export async function saveCustomFields(
   id: string,
   patch: FieldsPatch,
 ): Promise<FieldsResult> {
+  if (!isOwnerType(owner)) return unknownOwner();
   const client = await sessionClient();
   const request = {
     params: { path: { id } },
@@ -84,7 +106,7 @@ export async function saveCustomFields(
         return client.PATCH("/admin/orders/{id}/custom-fields", request);
     }
   })();
-  const page = PAGES[owner](id);
+  const page = pageOf(owner, id);
   if (page) revalidatePath(page);
   if (result.error) {
     return {
