@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-beta.6](https://github.com/hyphacommerce/hypha/compare/v0.1.0-beta.5...v0.1.0-beta.6) (2026-12-24)
+
+
+### Bug fixes
+
+* **scripts:** the package checks skip files in packages/ ([6d86402](https://github.com/hyphacommerce/hypha/commit/6d8640296aec79215ed43f1d57f390b7d6b6c45a))
+
 ## [0.1.0-beta.5](https://github.com/hyphacommerce/hypha/compare/v0.1.0-beta.4...v0.1.0-beta.5) (2026-11-24)
 
 
