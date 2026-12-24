@@ -11,11 +11,17 @@ export const repo = fileURLToPath(new URL("../..", import.meta.url));
 const packagesDir = join(repo, "packages");
 const LICENSES = ["LICENSE-MIT", "LICENSE-APACHE"];
 
+/** The packages' folders: `packages/` also holds a file, its CLAUDE.md. */
+function packageDirs() {
+  return readdirSync(packagesDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => join(packagesDir, entry.name));
+}
+
 /** The publishable packages (not `private`) with their manifests. */
 export function publishablePackages() {
-  return readdirSync(packagesDir)
-    .map((dir) => ({ dir: join(packagesDir, dir), manifest: null }))
-    .map((p) => ({ ...p, manifest: JSON.parse(readFileSync(join(p.dir, "package.json"), "utf8")) }))
+  return packageDirs()
+    .map((dir) => ({ dir, manifest: JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) }))
     .filter((p) => !p.manifest.private);
 }
 
@@ -40,8 +46,8 @@ export function packPackages(into) {
 }
 
 export function cleanLicenses() {
-  for (const dir of readdirSync(packagesDir))
-    for (const name of LICENSES) rmSync(join(packagesDir, dir, name), { force: true });
+  for (const dir of packageDirs())
+    for (const name of LICENSES) rmSync(join(dir, name), { force: true });
 }
 
 /** pnpm's `overrides` pointing the packages' dependencies on each other at the tarballs. */
