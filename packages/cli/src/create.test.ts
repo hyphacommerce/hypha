@@ -28,12 +28,12 @@ test("workspace dependencies become the release's version; the rest stays", () =
     },
     "my-shop",
     "0.2.0",
-    { packageManager: "pnpm@12.6.0", engines: { node: ">=24" } },
+    { packageManager: "pnpm@12.19.0", engines: { node: ">=24" } },
   );
   assert.deepEqual(out, {
     name: "my-shop",
     private: true,
-    packageManager: "pnpm@12.6.0",
+    packageManager: "pnpm@12.19.0",
     engines: { node: ">=24" },
     dependencies: { "@hyphacommerce/sdk": "0.2.0", react: "19.3.1" },
     devDependencies: { "@hyphacommerce/app": "0.2.0", typescript: "5.9.3" },
@@ -83,7 +83,7 @@ test("creating from a checkout copies the starter without its builds and adapts 
     await mkdir(join(checkout, "starters", "app", "src"), { recursive: true });
     await writeFile(
       join(checkout, "package.json"),
-      JSON.stringify({ packageManager: "pnpm@12.6.0", engines: { node: ">=24" } }),
+      JSON.stringify({ packageManager: "pnpm@12.19.0", engines: { node: ">=24" } }),
     );
     await writeFile(
       join(checkout, "starters", "app", "package.json"),
