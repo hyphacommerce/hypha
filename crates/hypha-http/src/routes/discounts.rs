@@ -1752,23 +1752,6 @@ async fn customers_by_id<P: HasCustomers>(
     Ok(found.items.into_iter().map(|c| (c.id, c)).collect())
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_csv_field_with_a_comma_is_quoted() {
-        assert_eq!(csv_field("a,b"), "\"a,b\"");
-        assert_eq!(csv_field("say \"hi\""), "\"say \"\"hi\"\"\"");
-    }
-
-    #[test]
-    fn a_csv_field_that_reads_as_a_formula_is_escaped() {
-        assert_eq!(csv_field("=SUM(A1)"), "'=SUM(A1)");
-        assert_eq!(csv_field("WELCOME"), "WELCOME");
-    }
-}
-
 // ---------- promotions ----------
 
 /// A promotion a product shows: a live automatic discount that may reach it, whose
@@ -1874,4 +1857,21 @@ pub(crate) async fn promotions_of<
         }
     }
     Ok(found)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_csv_field_with_a_comma_is_quoted() {
+        assert_eq!(csv_field("a,b"), "\"a,b\"");
+        assert_eq!(csv_field("say \"hi\""), "\"say \"\"hi\"\"\"");
+    }
+
+    #[test]
+    fn a_csv_field_that_reads_as_a_formula_is_escaped() {
+        assert_eq!(csv_field("=SUM(A1)"), "'=SUM(A1)");
+        assert_eq!(csv_field("WELCOME"), "WELCOME");
+    }
 }
