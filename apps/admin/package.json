@@ -68,7 +68,7 @@
     "@vitejs/plugin-rsc": "0.5.41",
     "cf": "1.1.0",
     "next": "16.5.1",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "vite": "8.4.2"
   }
 }
