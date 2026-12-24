@@ -76,7 +76,7 @@ function useServerSummary(
     }, SUMMARY_AFTER_MS);
     return () => clearTimeout(timer);
     // `key` stands for `write`: a new object with the same contents isn't a change.
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- write is compared by its JSON (key)
+    // oxlint-disable-next-line react-hooks/exhaustive-deps, react/exhaustive-effect-dependencies -- write is compared by its JSON (key)
   }, [key]);
 
   const none: FieldErrors = {};

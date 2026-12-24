@@ -26,7 +26,6 @@ export type CodeState =
   | { state: "no_matching_items" }
   /** A better combination excludes it: the discount (ID) it lost to. */
   | { state: "blocked_by_other"; discount: string }
-  | { state: "limit_reached" }
   | { state: "not_available_in_market" }
   /** Its discount ended. */
   | { state: "expired" }

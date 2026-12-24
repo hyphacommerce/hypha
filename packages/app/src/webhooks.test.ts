@@ -23,7 +23,7 @@ const envelope: WebhookEnvelope = {
 // type `GET /admin/events/{id}` returns), apart from `data`, which is open there.
 type Shape<T> = Omit<T, "data">;
 const sameShape: Shape<AdminSchemas["EventEnvelope"]> = envelope satisfies Shape<WebhookEnvelope>;
-void sameShape;
+assert.ok(sameShape);
 
 async function deliver(
   handle: (request: Request) => Promise<Response>,

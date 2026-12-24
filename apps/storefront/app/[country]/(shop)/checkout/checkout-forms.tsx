@@ -608,6 +608,7 @@ export function OnlinePaymentForm({ total }: { total: { amount: number; currency
       ).toString();
       // The guard after the answer is the point: a form gone meanwhile drops it.
       // react-doctor-disable-next-line react-doctor/async-defer-await -- see above
+      // oxlint-disable-next-line react/exhaustive-effect-dependencies -- `round` restarts it, and the rest is read once per start (see the dependency list)
       const result = await startCartPayment({ locale, total, returnUrl });
       if (!current) return;
       setStarted(result);
