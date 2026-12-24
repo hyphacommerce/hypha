@@ -1,0 +1,5 @@
+# apps/site
+
+Notes for this folder. Rules for the whole repo are in the root `CLAUDE.md`.
+
+- `apps/site` is hyphacommerce.com: Astro, built to static files (`pnpm --filter site dev` on :3003, `build`, `preview`, `typecheck` = `astro check`), the marketing pages, the blog (`src/content/blog`, typed frontmatter: `draft` posts only in dev, `release: true` posts on `/releases`, RSS at `/rss.xml`), `/changelog` from the root `CHANGELOG.md` (release-please's; a note until it exists) and the docs under `/docs` with Starlight (`src/content/docs/docs/`). The API references (`/docs/api/admin|storefront|extensions`) are Scalar (`@scalar/astro`, client-rendered) fed `openapi/*.json` imported with `?url` at build time, never copied; Scalar's renderer is self-hosted from `@scalar/api-reference`'s `dist/browser/standalone.js`, imported by path (it's not in the package's export map). Brand colours and type mirror `apps/admin/theme/hyphaTheme.ts` (`src/styles/tokens.css`, `starlight.css`); the logo comes from `apps/admin/public/brand`. `wrangler.jsonc` deploys `dist/` as static assets (`hypha-site`). CI builds it.
