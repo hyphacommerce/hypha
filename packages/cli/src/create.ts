@@ -289,7 +289,7 @@ function pick(root: Record<string, unknown>): {
 
 // What the workspace pins, for a project made from a download (the root package.json isn't
 // in the starter's folder). Kept in step with the root package.json by a test.
-export const ROOT_PACKAGE_MANAGER = "pnpm@12.6.0";
+export const ROOT_PACKAGE_MANAGER = "pnpm@12.19.0";
 export const ROOT_ENGINES = { node: ">=24" };
 
 async function exists(path: string): Promise<boolean> {

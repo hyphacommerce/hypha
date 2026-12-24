@@ -45,9 +45,10 @@ export default async function AccountPage({ params }: { params: Promise<{ countr
     return <SignInForm storeName={(await loadStore()).name} />;
   }
   const client = (await accountApi())!;
+  const locale = await pageLocale(folder);
   const [orders, context] = await Promise.all([
     client.GET("/storefront/account/orders", { params: { query: { limit: 5 } } }),
-    fieldContext(country, await pageLocale(folder), t, account.custom_fields),
+    fieldContext(country, locale, t, account.custom_fields),
   ]);
   const recent = orders.data?.items ?? [];
   const name = [account.first_name, account.last_name].filter(Boolean).join(" ");
