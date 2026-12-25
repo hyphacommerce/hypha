@@ -21,8 +21,8 @@
     "theme:check": "astryx theme build theme/shopTheme.ts --out theme/shop.css --check"
   },
   "dependencies": {
-    "@astryxdesign/core": "0.7.16",
-    "@astryxdesign/theme-neutral": "0.7.16",
+    "@astryxdesign/core": "0.7.28",
+    "@astryxdesign/theme-neutral": "0.7.28",
     "@heroicons/react": "2.2.0",
     "@hyphacommerce/app": "workspace:*",
     "@hyphacommerce/i18n": "workspace:*",
@@ -36,7 +36,7 @@
     "vinext": "1.4.8"
   },
   "devDependencies": {
-    "@astryxdesign/cli": "0.7.16",
+    "@astryxdesign/cli": "0.7.28",
     "@cloudflare/vite-plugin": "2.0.3",
     "@types/node": "26.6.12",
     "@types/react": "19.3.3",
