@@ -1,0 +1,17 @@
+# What CodeQL reads (.github/workflows/codeql.yml): the code that ships. Tests are full of
+# made-up passwords and keys, which it reports as critical.
+name: Hypha
+paths-ignore:
+  # Rust: integration tests, the route tests and the test kits. The `mod tests` inside
+  # source files are left out by the workflow's `cfg` override instead.
+  - "**/tests"
+  - "**/tests.rs"
+  - "**/*_test.rs"
+  - "**/src/testing.rs"
+  - crates/hypha-host-axum/src/route_tests
+  - crates/hypha-host-axum/src/test_spore.rs
+  - crates/hypha-testkit
+  # TypeScript
+  - "**/*.test.ts"
+  - "**/*.test.tsx"
+  - starters/app/test
