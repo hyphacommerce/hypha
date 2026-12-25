@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.0-beta.7](https://github.com/hyphacommerce/hypha/compare/v0.1.0-beta.6...v0.1.0-beta.7) (2026-12-25)
+
+
+### Bug fixes
+
+* **admin:** custom field actions refuse an unknown owner type ([e610c1e](https://github.com/hyphacommerce/hypha/commit/e610c1ee062b26f52435237553c7a7fc3c5f04bb))
+* **http:** the discount routes' tests go last, for clippy 1.101 ([c4b1a2b](https://github.com/hyphacommerce/hypha/commit/c4b1a2b6775cd2f951eb1909ab255b5c033dc4b7))
+* **http:** the discount routes' tests go last, for clippy 1.101 ([6a14a44](https://github.com/hyphacommerce/hypha/commit/6a14a442313ffecf4c1083cc9f73dc566d4cd05e))
+
 ## [0.1.0-beta.6](https://github.com/hyphacommerce/hypha/compare/v0.1.0-beta.5...v0.1.0-beta.6) (2026-12-24)
 
 
